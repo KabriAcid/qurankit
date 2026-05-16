@@ -1,0 +1,146 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white dark:bg-secondary-950 text-secondary-900 dark:text-secondary-100 transition-colors duration-300;
+}
+
+/* Arabic Text Rendering */
+.ayah-text {
+  font-family: "Amiri Quran", serif;
+  direction: rtl;
+  text-align: right;
+  word-spacing: 0.25rem;
+  letter-spacing: 0.05rem;
+}
+
+/* Islamic Pattern Background */
+.pattern-background {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 35px,
+      rgba(34, 197, 94, 0.03) 35px,
+      rgba(34, 197, 94, 0.03) 70px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 35px,
+      rgba(34, 197, 94, 0.02) 35px,
+      rgba(34, 197, 94, 0.02) 70px
+    );
+}
+
+.dark .pattern-background {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 35px,
+      rgba(34, 197, 94, 0.05) 35px,
+      rgba(34, 197, 94, 0.05) 70px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 35px,
+      rgba(34, 197, 94, 0.04) 35px,
+      rgba(34, 197, 94, 0.04) 70px
+    );
+}
+
+/* Islamic Geometric Divider */
+.divider-islamic {
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(34, 197, 94, 0.2) 20%,
+    rgba(34, 197, 94, 0.4) 50%,
+    rgba(34, 197, 94, 0.2) 80%,
+    transparent 100%);
+  height: 2px;
+  position: relative;
+}
+
+.divider-islamic::before {
+  content: "✦";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: rgb(34, 197, 94);
+  font-size: 0.75rem;
+  background: inherit;
+}
+
+/* Smooth Transitions */
+@layer components {
+  .transition-smooth {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .transition-fast {
+    @apply transition-all duration-150 ease-out;
+  }
+
+  /* Utility Classes */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .safe-area-top {
+    padding-top: max(1rem, env(safe-area-inset-top));
+  }
+
+  .safe-area-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-secondary-100 dark:bg-secondary-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary-500 dark:bg-primary-600 rounded-full hover:bg-primary-600 dark:hover:bg-primary-500;
+}
+
+/* Focus Visible for Accessibility */
+*:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary-500;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
