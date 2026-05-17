@@ -1,1 +1,6 @@
-{}
+{
+  "/api/quran/surahs/route": "app/api/quran/surahs/route.js",
+  "/page": "app/page.js",
+  "/surahs/page": "app/surahs/page.js",
+  "/search/page": "app/search/page.js"
+}
