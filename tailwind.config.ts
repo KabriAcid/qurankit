@@ -52,7 +52,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: [
-          "var(--font-geist-sans)",
+          "var(--font-figtree)",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",

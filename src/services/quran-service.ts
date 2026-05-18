@@ -8,8 +8,8 @@ class QuranService {
     try {
       const response = await fetch(`${this.baseUrl}/surahs`);
       if (!response.ok) throw new Error("Failed to fetch surahs");
-      const data: ApiResponse<{ surahs: Surah[] }> = await response.json();
-      return data.data.surahs;
+      const data: ApiResponse<Surah[]> = await response.json();
+      return data.data;
     } catch (error) {
       console.error("Error fetching surahs:", error);
       throw error;
@@ -36,7 +36,17 @@ class QuranService {
       );
       if (!response.ok) throw new Error("Search failed");
       const data: ApiResponse<any> = await response.json();
-      return data.data?.matches || [];
+      
+      if (!data.data || !data.data.matches) return [];
+
+      return data.data.matches.map((match: any) => ({
+        surahNumber: match.surah.number,
+        surahName: match.surah.englishName,
+        ayahNumber: match.numberInSurah,
+        ayahText: match.text,
+        translation: match.text,
+        matchType: match.edition.type === "translation" ? "translation" : "ayah",
+      }));
     } catch (error) {
       console.error("Error searching:", error);
       return [];

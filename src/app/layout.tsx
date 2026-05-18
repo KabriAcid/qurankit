@@ -1,18 +1,25 @@
-import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Figtree } from "next/font/google";
 import "@/styles/globals.css";
 import { Providers } from "@/providers";
 import { RootLayout } from "@/components/layout/root-layout";
+import NextTopLoader from "nextjs-toploader";
 
-const geist = Geist({
+const figtree = Figtree({
   subsets: ["latin"],
-  variable: "--font-geist-sans",
+  variable: "--font-figtree",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "Quran Reader",
   description: "A premium, elegant Quran reading experience",
-  viewport: "width=device-width, initial-scale=1, viewport-fit=cover",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function Layout({
@@ -21,7 +28,7 @@ export default function Layout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={figtree.variable}>
       <head>
         <link
           href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap"
@@ -29,7 +36,8 @@ export default function Layout({
           precedence="default"
         />
       </head>
-      <body className={geist.variable}>
+      <body className="font-sans">
+        <NextTopLoader color="#16a34a" showSpinner={false} height={3} />
         <Providers>
           <RootLayout>{children}</RootLayout>
         </Providers>

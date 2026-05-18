@@ -20,6 +20,18 @@ export function ReaderPage({ surahId }: ReaderPageProps) {
   useEffect(() => {
     if (surah) {
       setCurrentSurah(surah.number);
+      
+      // Handle scrolling to hash if present in URL
+      const hash = window.location.hash;
+      if (hash) {
+        // Wait for next tick to ensure DOM is rendered
+        setTimeout(() => {
+          const element = document.querySelector(hash);
+          if (element) {
+            element.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }, 100);
+      }
     }
   }, [surah, setCurrentSurah]);
 
@@ -69,7 +81,7 @@ export function ReaderPage({ surahId }: ReaderPageProps) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.02 }}
-              id={`ayah-${ayah.number}`}
+              id={`ayah-${ayah.numberInSurah}`}
               onClick={() => updateLastRead(surah.number, ayah.numberInSurah)}
             >
               <AyahBlock ayah={ayah} surahNumber={surah.number} />

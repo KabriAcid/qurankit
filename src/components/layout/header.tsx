@@ -27,6 +27,9 @@ export function Header() {
           <Link href="/search" className="px-4 py-2 text-secondary-700 dark:text-secondary-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
             Search
           </Link>
+          <Link href="/about" className="px-4 py-2 text-secondary-700 dark:text-secondary-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+            About
+          </Link>
         </nav>
 
         <div className="flex items-center gap-2">
@@ -74,6 +77,12 @@ export function Header() {
             className="block px-4 py-2 text-secondary-700 dark:text-secondary-300 hover:bg-secondary-100 dark:hover:bg-secondary-700"
           >
             Search
+          </Link>
+          <Link
+            href="/about"
+            className="block px-4 py-2 text-secondary-700 dark:text-secondary-300 hover:bg-secondary-100 dark:hover:bg-secondary-700"
+          >
+            About
           </Link>
         </nav>
       )}

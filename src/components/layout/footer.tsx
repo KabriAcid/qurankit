@@ -32,7 +32,15 @@ export function Footer() {
           </div>
         </div>
         <div className="border-t border-secondary-200 dark:border-secondary-800 pt-8 text-center text-sm text-secondary-500 dark:text-secondary-400">
-          <p>&copy; 2026 Quran Reader. All rights reserved.</p>
+          <p>&copy; 2026 Quran Reader. Developed by <a href="https://github.com/KabriAcid" target="_blank" rel="noopener noreferrer" className="text-primary-600 hover:underline">KabriAcid</a>.</p>
+          <a 
+            href="https://github.com/KabriAcid/qurankit" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="inline-block mt-2 text-secondary-400 hover:text-primary-500 transition-colors"
+          >
+            github.com/KabriAcid/qurankit
+          </a>
         </div>
       </div>
     </footer>

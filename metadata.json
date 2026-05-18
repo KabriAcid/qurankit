@@ -1,0 +1,6 @@
+{
+  "name": "Quran Reader",
+  "description": "A premium, elegant Quran reading experience",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

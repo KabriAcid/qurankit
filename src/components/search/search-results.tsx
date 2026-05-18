@@ -84,15 +84,16 @@ function SearchResultCard({
       </div>
 
       {result.matchType === "ayah" && result.ayahText && (
-        <p className="text-base ayah-text text-secondary-900 dark:text-white mb-3 leading-relaxed dir-rtl text-right line-clamp-2">
+        <p className="text-base ayah-text text-secondary-900 dark:text-white mb-3 leading-relaxed text-right line-clamp-2">
           {result.ayahText}
         </p>
       )}
 
       {result.matchType === "translation" && result.translation && (
-        <p className="text-base text-secondary-700 dark:text-secondary-300 mb-3 line-clamp-2">
-          {highlightText(result.translation, query)}
-        </p>
+        <p 
+          className="text-base text-secondary-700 dark:text-secondary-300 mb-3 line-clamp-2"
+          dangerouslySetInnerHTML={{ __html: highlightText(result.translation, query) }}
+        />
       )}
 
       <p className="text-xs text-secondary-500 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
